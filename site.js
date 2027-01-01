@@ -194,7 +194,10 @@
   // A link such as #staff-turnover opens the page on that project
   const follow = () => {
     const t = tabs.find((x) => '#' + x.getAttribute('aria-controls') === location.hash);
-    if (t) { open(t); $('projects').scrollIntoView(); }
+    if (!t) return;
+    open(t); $('projects').scrollIntoView();
+    // The browser also gives focus to the project, and that draws the keyboard outline around it
+    setTimeout(() => { const pane = $(t.getAttribute('aria-controls')); if (document.activeElement === pane) pane.blur(); }, 50);
   };
   addEventListener('hashchange', follow);
   follow();
