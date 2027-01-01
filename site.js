@@ -59,8 +59,8 @@
     $('homePrices').hidden = $('homeType').hidden = view !== 'prices';
     pane.querySelector('[data-question]').textContent = { page: 'Should you buy a home or keep renting?', risk: 'What could change the answer?', prices: 'What does it cost to buy in Tweed and the southern Gold Coast?' }[view];
     if (view !== 'prices') {
-      write(pane, view === 'page' ? 'It ranks three homes, and always shows renting beside them' : 'It changes one thing at a time, so you can see what matters most',
-        [['11', 'suburbs, in two states'], ['264', 'options compared'], ['28', 'report pages']]);
+      write(pane, view === 'page' ? 'The tool ranks three homes and always shows renting beside them' : 'The tool changes one thing at a time to show what matters most',
+        [['11', 'suburbs, in two states'], ['264', 'ways to buy compared'], ['28', 'report pages']]);
       source.textContent = 'The buyer is invented. Rents of whole homes, taxes and first home help come from official sources.';
       return;
     }
@@ -117,9 +117,9 @@
     bins.forEach((b, i) => { b.n.textContent = count[i]; b.name.textContent = labels[i]; });
     $('dots').setAttribute('aria-label', labels.map((name, i) => count[i] + ' people, ' + name).join('. '));
     write($('fitness-trackers'), {
-      hourly: 'Most people kept wearing it: 29 of 34 reached 15 days',
+      hourly: 'Most did not: 29 of 34 wore their tracker for 15 days or more',
       daily: 'The first file said only 5 of 34. It was missing most of March.',
-      steps: 'People who walk least wear it about half the time'
+      steps: 'People who walk least wear their tracker about half the time'
     }[g], {
       hourly: [['34', 'people'], ['30 of 32', 'days worn, typical person'], ['85%', 'reached 15 days']],
       daily: [['34', 'people'], ['12 of 32', 'days worn, typical person'], ['15%', 'reached 15 days']],
@@ -152,7 +152,7 @@
     $('week').setAttribute('aria-label', week.map((d) => d[0] + ': ' + [c ? 'casual ' + (rides ? num(d[1]) : d[2]) : '', m ? 'members ' + (rides ? num(d[3]) : d[4]) : ''].filter(Boolean).join(', ')).join('. '));
     write($('bike-share'),
       rides ? { casual: 'Casual riders come out at the weekend', member: 'Members ride most on weekdays', both: 'Members take 91% of all rides' }[r]
-        : { casual: 'A typical casual ride lasts 23.2 minutes', member: 'A typical member ride lasts 8.5 minutes', both: 'Casual rides last almost three times longer' }[r],
+        : { casual: 'A typical casual ride lasts 23.2 minutes', member: 'A typical member ride lasts 8.5 minutes', both: 'Casual rides last almost three times as long' }[r],
       [[{ casual: '67,393', member: '716,406', both: '783,799' }[r], 'rides analysed'],
         [{ casual: '23.2', member: '8.5', both: '23.2 vs 8.5' }[r], 'minutes, typical ride'],
         [r === 'casual' ? 'Sunday' : 'Tuesday', 'busiest day']]);
