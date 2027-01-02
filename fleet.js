@@ -13,7 +13,7 @@
   };
   const views = {
     page: { finding: 'Yes, on dozers, graders and some loaders', kpis: [['15% to 30%', 'bad oil on those machines'], ['20,189', 'oil samples'], ['170', 'machines']],
-      advice: ['How it is built:', 'Power Query to clean the lab files, a star schema for the model, and DAX measures.'] },
+      advice: ['How it is built:', 'Power Query to clean the lab files, a snowflake schema for the model, and DAX measures.'] },
     list: { finding: 'Start with eight machines: they have most of the bad oil', kpis: [['8', 'machines to start with'], ['44 of 51', 'bad oil changes were theirs'], ['88', 'machines ranked']],
       advice: ['How it helps:', 'It ranks every machine, worst first, and says what to do with each one.'] },
     plan: { advice: ['What I would do:', 'Take dozers, graders and 992G loaders back to 250 engine hours. Haul trucks and 993K loaders can stay on 4 weeks.'] }
