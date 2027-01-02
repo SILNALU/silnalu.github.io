@@ -61,7 +61,7 @@
     if (view !== 'prices') {
       write(pane, view === 'page' ? 'The tool ranks three homes and always shows renting beside them' : 'The tool changes one thing at a time to show what matters most',
         [['11', 'suburbs, in two states'], ['264', 'ways to buy compared'], ['28', 'report pages']]);
-      source.textContent = 'The buyer is invented. Rents of whole homes, taxes and first home help come from official sources.';
+      source.textContent = 'Rents of whole homes, taxes and first home help come from official sources.';
       return;
     }
     const units = state.type === 'units', col = units ? 2 : 3, max = units ? 1200000 : 1900000;
@@ -80,8 +80,8 @@
       units ? [['$766k', 'lowest, Tweed Heads South'], ['$1.11m', 'highest, Palm Beach'], ['6', 'areas compared']]
         : [['$1.06m', 'lowest, Tweed Heads South'], ['$1.79m', 'highest, Palm Beach'], ['6', 'areas compared']]);
     source.textContent = units
-      ? 'ABS, Data by region. Units include townhouses and semis. The ABS publishes no unit price for Terranora.'
-      : 'ABS, Data by region. Coolangatta is left out: only 27 houses sold there that year.';
+      ? 'ABS, Data by region. Units include townhouses and semis.'
+      : 'ABS, Data by region.';
   }
 
   /* ---------- Staff turnover ---------- */

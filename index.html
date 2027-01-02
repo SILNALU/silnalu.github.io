@@ -20,9 +20,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=e4826c05">
-<script src="fleet.js?v=2d8be174" defer></script>
-<script src="site.js?v=7de709a8" defer></script>
+<link rel="stylesheet" href="style.css?v=b8c1b272">
+<script src="fleet.js?v=f4d47065" defer></script>
+<script src="site.js?v=48b0ad33" defer></script>
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
@@ -47,7 +47,7 @@
 </div>
 <p class="role">Data Analyst, Microsoft Certified in Power BI</p>
 <p class="line1">I trained to tell stories with images. Now I tell them with data.</p>
-<p class="open">Open to junior roles on the Gold Coast, QLD, or remote. Full working rights in Australia.</p>
+<p class="open">Open to Data Analyst, Power BI Analyst and Reporting Analyst roles on the Gold Coast, QLD, or remote. Full working rights in Australia.</p>
 <div class="btns">
 <a class="btn fill" href="#projects">View projects</a>
 <a class="btn line" href="Silvia-Navio-CV.pdf" target="_blank" rel="noopener">CV, PDF</a>
@@ -87,7 +87,7 @@
 <div class="view">
 <div class="tabs" role="tablist" aria-label="Projects">
 <button type="button" class="tab" role="tab" id="t-homes" aria-controls="home-buying-tool" aria-selected="true"><b>Home Buying Tool</b><span class="tq">Buy a home or keep renting?</span><span class="tool">Power BI</span></button>
-<button type="button" class="tab" role="tab" id="t-oil" aria-controls="fleet-oil" aria-selected="false" tabindex="-1"><b>Fleet Oil</b><span class="tq">Change oil by the calendar or by engine hours?</span><span class="tool">Power BI, in progress</span></button>
+<button type="button" class="tab" role="tab" id="t-oil" aria-controls="fleet-oil" aria-selected="false" tabindex="-1"><b>Fleet Oil</b><span class="tq">Is a 4-week oil change harming the engines?</span><span class="tool">Power BI</span></button>
 <button type="button" class="tab" role="tab" id="t-staff" aria-controls="staff-turnover" aria-selected="false" tabindex="-1"><b>Staff turnover</b><span class="tq">Who is likely to leave?</span><span class="tool">Python</span></button>
 <button type="button" class="tab" role="tab" id="t-fit" aria-controls="fitness-trackers" aria-selected="false" tabindex="-1"><b>Fitness trackers</b><span class="tq">Do people give up after two weeks?</span><span class="tool">R</span></button>
 <button type="button" class="tab" role="tab" id="t-bikes" aria-controls="bike-share" aria-selected="false" tabindex="-1"><b>Bike share</b><span class="tq">How do casual riders and members differ?</span><span class="tool">R</span></button>
@@ -116,31 +116,34 @@
 <figcaption><span class="key"><i class="olive"></i>Queensland</span><span class="key"><i class="stone"></i>NSW</span><span class="soft">Median price, year to June 2025</span></figcaption>
 </figure>
 <div class="foot">
-<p class="advice"><strong>How it was made:</strong> I wrote the requirements, chose the design and reviewed every version. I built it with Claude, an AI assistant.</p>
 <div class="src"><p data-source></p></div>
 </div>
 </article>
 
 <article class="pane" id="fleet-oil" role="tabpanel" aria-labelledby="t-oil" tabindex="0">
 <div class="ask">
-<div class="q"><p>Should a mine change engine oil by the calendar or by engine hours?</p>
-<h3 data-finding aria-live="polite">By engine hours, not by the calendar</h3></div>
-<div class="segs"><div class="seg" role="group" aria-label="View" data-fleet="view"><button type="button" data-v="page" aria-pressed="true">Dashboard</button><button type="button" data-v="plan" aria-pressed="false">When to change</button></div>
-<div class="seg" role="group" aria-label="Machine" data-fleet="machine" id="oilMachine" hidden><button type="button" data-v="trucks" aria-pressed="true">Trucks</button><button type="button" data-v="loaders" aria-pressed="false">Loaders</button><button type="button" data-v="dozers" aria-pressed="false">Dozers</button><button type="button" data-v="graders" aria-pressed="false">Graders</button></div></div>
+<div class="q"><p>Is changing engine oil every 4 weeks harming a mine’s engines?</p>
+<h3 data-finding aria-live="polite">Yes, on dozers, graders and some loaders</h3></div>
+<div class="segs"><div class="seg" role="group" aria-label="View" data-fleet="view"><button type="button" data-v="page" aria-pressed="true">Dashboard</button><button type="button" data-v="list" aria-pressed="false">Machines</button><button type="button" data-v="plan" aria-pressed="false">When to change</button></div>
+<div class="seg" role="group" aria-label="Machine" data-fleet="machine" id="oilMachine" hidden><button type="button" data-v="dozers" aria-pressed="true">Dozers</button><button type="button" data-v="graders" aria-pressed="false">Graders</button><button type="button" data-v="loaders" aria-pressed="false">Loaders</button><button type="button" data-v="trucks" aria-pressed="false">Trucks</button></div></div>
 </div>
 <div class="kpis" data-kpis></div>
 <figure id="oilPage">
-<a class="page" href="images/fleet-oil-page.png" target="_blank" rel="noopener"><img src="images/fleet-oil-page.png" width="1665" height="937" alt="Power BI report page titled No calendar interval fits: change oil by engine hours, with weeks as a backstop. A line chart shows the share of oil changes on target for calendars of two to eight weeks, by equipment type, next to a table of engine hours a week and the proposed rule."></a>
-<figcaption><span class="soft">One page of the report, as exported from Power BI.</span><span class="soft">Select the picture to enlarge it.</span></figcaption>
+<a class="page" href="images/fleet-oil-wear.webp" target="_blank" rel="noopener"><img src="images/fleet-oil-wear-1400.webp" srcset="images/fleet-oil-wear-1400.webp 1400w, images/fleet-oil-wear.webp 2587w" sizes="(max-width:860px) 92vw, 840px" width="2587" height="1454" loading="lazy" alt="Power BI page titled Running oil longer wears it out, and on the 250 hour machines bad oil nearly doubled. Two line charts show iron, soot and the base number against the laboratory limits as the oil gets older. Two tables show bad samples by year, and bad oil before and since July 2019, for each type of machine."></a>
+<figcaption><span class="soft">One page of the Power BI report.</span><span class="soft">Select the picture to enlarge it.</span></figcaption>
+</figure>
+<figure id="oilList" hidden>
+<a class="page" href="images/fleet-oil-machines.webp" target="_blank" rel="noopener"><img src="images/fleet-oil-machines-1400.webp" srcset="images/fleet-oil-machines-1400.webp 1400w, images/fleet-oil-machines.webp 2587w" sizes="(max-width:860px) 92vw, 840px" width="2587" height="1454" loading="lazy" alt="Power BI page titled Start with eight dozers and graders. A table ranks the machines from worst to best, with hours a week, oil changes, bad oil, late changes and what to do with each one."></a>
+<figcaption><span class="soft">One page of the Power BI report.</span><span class="soft">Select the picture to enlarge it.</span></figcaption>
 </figure>
 <figure id="oilPlan" hidden>
-<div class="week full" id="oilBars" role="img"></div>
-<div class="daynames" id="oilWeeks" aria-hidden="true"></div>
-<figcaption><span class="key"><i class="olive"></i>Best calendar</span><span class="soft">Weeks between oil changes. Full height is 100% on target.</span></figcaption>
+<div class="week five" id="oilBars" role="img"></div>
+<div class="daynames five" id="oilTypes" aria-hidden="true"></div>
+<figcaption><span class="key"><i class="stone"></i>Before July 2019</span><span class="key"><i class="olive"></i>Since, on 4 weeks</span><span class="soft">Share of oil changes with bad oil</span></figcaption>
 </figure>
 <div class="foot">
 <p class="advice"></p>
-<div class="src"><p data-source></p></div>
+<div class="src"><p>Real, anonymised data from a Rio Tinto mine in Australia, 2014 to 2022. Personal project, not affiliated with Rio Tinto.</p></div>
 </div>
 </article>
 
@@ -215,7 +218,7 @@
 <p class="row"><span>SQL</span><span>SQLite, MySQL</span></p>
 <p class="row"><span>Python</span><span>pandas, scikit-learn</span></p>
 <p class="row"><span>R</span><span>tidyverse</span></p>
-<p class="row"><span>AI assistant</span><span>Claude</span></p>
+<p class="row"><span>AI agents</span><span class="long">Claude Code, OpenAI Codex, Google Antigravity, OpenWork</span></p>
 </div>
 <div>
 <h3>Certifications</h3>
@@ -236,7 +239,7 @@
 <section id="ai" class="wrap ai" aria-labelledby="aih">
 <div>
 <h2 id="aih">AI is fast. I check its work.</h2>
-<p class="line1">I use Claude to review my analysis and to build pages like this one. I ask the questions, test the answers against the data and decide what goes in.</p>
+<p class="line1">I plan the work and orchestrate agents in one AI platform, then use others to check the code and the UX design. I ask the questions, test the answers against the data and decide what goes in.</p>
 </div>
 <div class="card quiz">
 <p class="quizq" id="aiq">AI wrote these four lines about my bike share data. One has no data behind it. Which one?</p>
@@ -253,7 +256,7 @@
 <div class="wrap contact">
 <div class="reach">
 <h2 id="co">Contact</h2>
-<p class="open2">Open to Junior Data Analyst and Power BI Analyst roles.</p>
+<p class="open2">Open to Data Analyst, Power BI Analyst and Reporting Analyst roles.</p>
 <p class="ct"><span>Email</span><a href="mailto:silvianavio.data@gmail.com">silvianavio.data@gmail.com</a></p>
 <p class="ct"><span>LinkedIn</span><a href="https://www.linkedin.com/in/silvianavio/" target="_blank" rel="noopener">linkedin.com/in/silvianavio</a></p>
 <p class="ct"><span>GitHub</span><a href="https://github.com/SILNALU" target="_blank" rel="noopener">github.com/SILNALU</a></p>

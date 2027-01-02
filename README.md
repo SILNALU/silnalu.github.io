@@ -14,5 +14,3 @@ NSW Fair Trading, NSW Department of Communities and Justice, Residential Tenanci
 City of Gold Coast and Tweed Shire Council.
 
 The other projects link to their own repositories, or say in the page where the data comes from.
-
-I built it with Claude, an AI assistant.

@@ -1,34 +1,49 @@
-// Fleet Oil: the report page and the calendar test
+// Fleet Oil: two pages of the report, and what to do with each type of machine
 (() => {
   const pane = document.getElementById('fleet-oil'), $ = (id) => document.getElementById(id);
 
-  // Fleet Oil report. % of oil changes on target with a calendar of 2 to 8 weeks, 2020 to 2022
-  const plan = {
-    trucks: ['haul trucks', [0.6, 8.6, 33.9, 15.8, 7.5, 5.7, 4.2]], loaders: ['wheel loaders', [6.5, 9.1, 26.9, 13.1, 10.2, 7.0, 4.4]],
-    dozers: ['dozers', [13.8, 18.8, 10.2, 5.3, 4.6, 3.0, 1.6]], graders: ['graders', [12.5, 16.7, 13.3, 4.2, 7.5, 4.2, 0.8]]
+  // Fleet Oil report. % of oil changes with bad oil, before and since July 2019
+  const types = [['Dozers', 12, 31], ['Graders', 29, 36], ['992G loaders', 15, 24], ['993K loaders', 6, 5], ['Haul trucks', 6, 4]];
+  const top = 40;
+  const machines = {
+    dozers: { on: [0], finding: 'Dozers should go back to engine hours', kpis: [['12%', 'bad oil before the move'], ['31%', 'bad oil since'], ['250 hours', 'between oil changes']] },
+    graders: { on: [1], finding: 'Graders should go back to engine hours', kpis: [['29%', 'bad oil before the move'], ['36%', 'bad oil since'], ['250 hours', 'between oil changes']] },
+    loaders: { on: [2, 3], finding: 'One loader model should go back to engine hours. The other can stay.', kpis: [['15% to 24%', 'bad oil, 992G loaders'], ['6% to 5%', 'bad oil, 993K loaders'], ['250 hours', 'for the 992G loaders']] },
+    trucks: { on: [4], finding: 'Most haul trucks can stay on 4 weeks', kpis: [['6%', 'bad oil before the move'], ['4%', 'bad oil since'], ['4 weeks', 'between oil changes']] }
   };
-  const state = { view: 'page', machine: 'trucks' };
+  const views = {
+    page: { finding: 'Yes, on dozers, graders and some loaders', kpis: [['15% to 30%', 'bad oil on those machines'], ['20,189', 'oil samples'], ['170', 'machines']],
+      advice: ['How it is built:', 'Power Query to clean the lab files, a star schema for the model, and DAX measures.'] },
+    list: { finding: 'Start with eight machines: they have most of the bad oil', kpis: [['8', 'machines to start with'], ['44 of 51', 'bad oil changes were theirs'], ['88', 'machines ranked']],
+      advice: ['How it helps:', 'It ranks every machine, worst first, and says what to do with each one.'] },
+    plan: { advice: ['What I would do:', 'Take dozers, graders and 992G loaders back to 250 engine hours. Haul trucks and 993K loaders can stay on 4 weeks.'] }
+  };
+  const state = { view: 'page', machine: 'dozers' };
   const add = (tag, cls, parent) => { const e = document.createElement(tag); e.className = cls; parent.append(e); return e; };
-  const bars = plan.trucks[1].map((_, i) => { const d = add('div', '', $('oilBars')); add('span', '', $('oilWeeks')).textContent = i + 2; return { bar: add('span', 'r move', d), v: add('span', 'v move', d) }; });
+  const columns = types.map(([name, before, since]) => {
+    const d = add('div', 'type', $('oilBars'));
+    [[before, 'stone', '0%', '25%'], [since, 'olive', '52%', '76%']].forEach(([v, colour, left, mid]) => {
+      const bar = add('span', 'r ' + colour, d), label = add('span', 'v', d);
+      Object.assign(bar.style, { left, width: '48%', height: v / top * 100 + '%' });
+      Object.assign(label.style, { left: mid, bottom: 'calc(' + v / top * 100 + '% + 4px)' });
+      label.textContent = v + '%';
+    });
+    const n = add('span', 'type', $('oilTypes'));
+    n.textContent = name;
+    return [d, n];
+  });
 
   function draw() {
-    const page = state.view === 'page', [name, share] = plan[state.machine], best = Math.max(...share), pct = (v) => v < 1 ? '<1%' : Math.round(v) + '%';
-    $('oilPage').hidden = !page; $('oilPlan').hidden = $('oilMachine').hidden = page;
-    share.forEach((v, i) => {
-      bars[i].bar.style.height = v.toFixed(1) + '%';
-      bars[i].bar.style.backgroundColor = v === best ? '#4F5D2A' : '#A59C86';
-      bars[i].v.style.bottom = 'calc(' + v.toFixed(1) + '% + 5px)';
-      bars[i].v.textContent = pct(v);
-    });
-    $('oilBars').setAttribute('aria-label', share.map((v, i) => 'Every ' + (i + 2) + ' weeks: ' + v + '%').join('. '));
-    pane.querySelector('[data-finding]').textContent = page ? 'By engine hours, not by the calendar'
-      : 'By engine hours: the best calendar would be on target only ' + pct(best) + ' of the time for ' + name;
-    const kpis = page ? [['20,189', 'oil samples'], ['170', 'machines'], ['19', 'lab files cleaned and joined']]
-      : [[share.indexOf(best) + 2 + ' weeks', 'best calendar'], [pct(best), 'of oil changes would be on target'], ['20,189', 'oil samples in the report']];
+    const view = views[state.view], plan = state.view === 'plan', { on, finding, kpis } = plan ? machines[state.machine] : { on: [], ...view };
+    $('oilPage').hidden = state.view !== 'page'; $('oilList').hidden = state.view !== 'list';
+    $('oilPlan').hidden = $('oilMachine').hidden = !plan;
+    columns.forEach((parts, i) => parts.forEach((e) => e.classList.toggle('off', !on.includes(i))));
+    $('oilBars').setAttribute('aria-label', types.map(([n, b, s]) => n + ': ' + b + '% before, ' + s + '% since').join('. '));
+    pane.querySelector('[data-finding]').textContent = finding;
     pane.querySelector('[data-kpis]').replaceChildren(...kpis.map(([v, l]) => { const d = document.createElement('div'); d.className = 'kpi'; add('b', '', d).textContent = v; add('span', '', d).textContent = l; return d; }));
-    pane.querySelector('[data-source]').textContent = 'Real, anonymised data from a mine in Australia' + (page ? ', 2014 to 2022.' : ', calendars tested on 2020 to 2022. On target means within about 10% of the planned engine hours.') + ' A personal project, still being checked.';
-    pane.querySelector('.advice').innerHTML = page ? '<strong>How it is built:</strong> Power Query to clean the lab files, a star schema for the model, and DAX measures.'
-      : '<strong>What I would do:</strong> Change oil by engine hours, with a maximum number of weeks as a safety net.';
+    const a = pane.querySelector('.advice'), s = document.createElement('strong');
+    s.textContent = view.advice[0];
+    a.replaceChildren(s, ' ' + view.advice[1]);
   }
   pane.querySelectorAll('.seg').forEach((seg) => seg.addEventListener('click', (e) => {
     const b = e.target.closest('button');
